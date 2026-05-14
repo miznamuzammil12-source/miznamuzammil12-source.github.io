@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mizna Muzammil | Data Engineer Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+      padding: 75px 10%;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 46px;
+      margin-bottom: 10px;
+    }
+
+    header h2 {
+      font-size: 23px;
+      font-weight: normal;
+      color: #dbeafe;
+      margin-bottom: 20px;
+    }
+
+    header p {
+      max-width: 850px;
+      margin: auto;
+      font-size: 17px;
+      color: #f8fafc;
+    }
+
+    .header-links {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header-links a {
+      text-decoration: none;
+      background: #2563eb;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .header-links a:hover {
+      background: #1d4ed8;
+    }
+
+    section {
+      padding: 52px 10%;
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 25px;
+      color: #111827;
+      border-left: 5px solid #2563eb;
+      padding-left: 15px;
+    }
+
+    .about,
+    .contact,
+    .education,
+    .summary-box {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .about p,
+    .education p,
+    .contact p,
+    .summary-box p {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .highlight-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .highlight-card h3 {
+      color: #1d4ed8;
+      font-size: 22px;
+      margin-bottom: 5px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .skill-card h3 {
+      margin-bottom: 10px;
+      color: #2563eb;
+      font-size: 20px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-top: 5px solid #2563eb;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .project-card h3 {
+      color: #111827;
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+
+    .project-card p {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .mockup {
+      background: linear-gradient(135deg, #dbeafe, #eef2ff);
+      border: 2px dashed #93c5fd;
+      border-radius: 16px;
+      height: 155px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1d4ed8;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+      font-size: 17px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e0ecff;
+      color: #1d4ed8;
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin: 6px 4px 0 0;
+      font-weight: bold;
+    }
+
+    .project-links {
+      margin: 18px 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      text-decoration: none;
+      background: #2563eb;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .project-links a:hover {
+      background: #1d4ed8;
+    }
+
+    .contact a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      background: #111827;
+      color: white;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 50px 6%;
+      }
+
+      header h1 {
+        font-size: 32px;
+      }
+
+      header h2 {
+        font-size: 18px;
+      }
+
+      section {
+        padding: 35px 6%;
+      }
+
+      .section-title {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Mizna Muzammil</h1>
+    <h2>Data Engineer Portfolio | Python • SQL • ETL • APIs • Dashboards</h2>
+
+    <p>
+      Artificial Intelligence undergraduate focused on data engineering, data analytics,
+      ETL pipelines, SQL databases, REST API integration, machine learning, and dashboard
+      reporting. I build practical data projects that transform raw data into clean,
+      structured, and business-ready insights.
+    </p>
+
+    <div class="header-links">
+      <a href="https://github.com/miznamuzammil12-source" target="_blank">GitHub Profile</a>
+      <a href="https://www.linkedin.com/in/mizna-muzammil-97a74926a" target="_blank">LinkedIn Profile</a>
+      <a href="mailto:misnamusambeer@gmail.com">Email Me</a>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about">
+      <p>
+        I am a Sri Lankan undergraduate student following a Bachelor’s degree in
+        Artificial Intelligence at Pak-Austria Fachhochschule Institute of Applied
+        Sciences and Technology.
+      </p>
+
+      <p>
+        I am interested in data engineering, data analytics, business intelligence,
+        database management, and machine learning. My projects focus on building
+        complete data workflows using Python, SQL, SQLite, REST APIs, ETL processing,
+        Excel dashboards, and Google Colab.
+      </p>
+
+      <p>
+        This portfolio highlights data-focused projects such as customer analytics,
+        HR attrition analysis, e-commerce data warehousing, real-time API pipelines,
+        and financial fraud detection.
+      </p>
+
+      <div class="highlights">
+        <div class="highlight-card">
+          <h3>5</h3>
+          <p>Advanced Data Projects</p>
+        </div>
+        <div class="highlight-card">
+          <h3>SQL</h3>
+          <p>Database Analysis</p>
+        </div>
+        <div class="highlight-card">
+          <h3>ETL</h3>
+          <p>Data Pipeline Development</p>
+        </div>
+        <div class="highlight-card">
+          <h3>BI</h3>
+          <p>Excel Dashboard Reporting</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skills">
+      <div class="skill-card">
+        <h3>Programming & Data Processing</h3>
+        <p>
+          Python, Pandas, NumPy, data cleaning, feature engineering, data transformation,
+          automation scripts, and Google Colab workflows.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>SQL & Databases</h3>
+        <p>
+          SQL queries, SQLite databases, joins, grouping, aggregation, KPI summaries,
+          fact tables, dimension tables, and analytical reporting.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Data Engineering</h3>
+        <p>
+          ETL pipelines, REST API integration, JSON processing, CSV processing,
+          data warehouse basics, data validation, and structured output generation.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Dashboards & Visualization</h3>
+        <p>
+          Excel dashboards, OpenPyXL, Matplotlib charts, KPI cards, trend analysis,
+          business reports, and dashboard-ready summary datasets.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Machine Learning</h3>
+        <p>
+          Scikit-learn, Random Forest, classification, model evaluation, accuracy,
+          confusion matrix, and prediction-based analytics projects.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <p>
+          GitHub, Google Colab, Excel, VS Code, PyCharm, HTML, CSS, GitHub Pages,
+          documentation, and README writing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Featured Data Engineering Projects</h2>
+
+    <div class="projects">
+
+      <div class="project-card">
+        <div class="mockup">Customer Analytics Data Pipeline</div>
+
+        <h3>Customer Analytics Data Pipeline and BI Dashboard</h3>
+
+        <p>
+          Built an end-to-end customer analytics pipeline that extracts customer data
+          from a REST API, combines it with order transaction data, cleans and transforms
+          the datasets, stores the results in SQLite, runs SQL analysis queries, and
+          creates an Excel dashboard for business insights.
+        </p>
+
+        <p><strong>Key Features:</strong> REST API extraction, ETL processing, SQLite database, SQL summaries, KPI reports, Excel dashboard.</p>
+        <p><strong>Tools:</strong> Python, Pandas, Requests, SQLite, SQL, OpenPyXL, Matplotlib, Excel</p>
+
+        <div class="project-links">
+          <a href="https://github.com/miznamuzammil12-source/customer-analytics-data-pipeline" target="_blank">GitHub Repository</a>
+        </div>
+
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">REST API</span>
+        <span class="tag">ETL</span>
+        <span class="tag">Dashboard</span>
+      </div>
+
+      <div class="project-card">
+        <div class="mockup">HR Employee Attrition Analytics</div>
+
+        <h3>HR Employee Attrition Analytics and Prediction Dashboard</h3>
+
+        <p>
+          Developed an HR analytics project to analyze employee attrition patterns by
+          department, job role, overtime, age group, income group, and job satisfaction.
+          The project includes data cleaning, SQLite storage, SQL analysis, dashboard
+          reporting, and a Random Forest model for attrition prediction.
+        </p>
+
+        <p><strong>Key Features:</strong> HR analytics, attrition KPIs, SQL reports, Excel dashboard, machine learning prediction.</p>
+        <p><strong>Tools:</strong> Python, Pandas, NumPy, SQLite, SQL, Scikit-learn, OpenPyXL, Excel</p>
+
+        <div class="project-links">
+          <a href="https://github.com/miznamuzammil12-source/hr-employee-attrition-analytics" target="_blank">GitHub Repository</a>
+        </div>
+
+        <span class="tag">HR Analytics</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Random Forest</span>
+        <span class="tag">BI Dashboard</span>
+      </div>
+
+      <div class="project-card">
+        <div class="mockup">E-Commerce Sales Data Warehouse</div>
+
+        <h3>E-Commerce Sales Data Warehouse and Analytics Dashboard</h3>
+
+        <p>
+          Built a mini e-commerce data warehouse using customer, product, date, and
+          sales fact tables. The project demonstrates ETL processing, fact and dimension
+          modeling, SQLite database storage, SQL analytics, and Excel dashboard reporting
+          for sales performance insights.
+        </p>
+
+        <p><strong>Key Features:</strong> Data warehouse design, fact table, dimension tables, sales KPIs, category and region analysis.</p>
+        <p><strong>Tools:</strong> Python, Pandas, SQLite, SQL, ETL, Data Warehouse, OpenPyXL, Excel</p>
+
+        <div class="project-links">
+          <a href="https://github.com/miznamuzammil12-source/ecommerce-sales-data-warehouse" target="_blank">GitHub Repository</a>
+        </div>
+
+        <span class="tag">Data Warehouse</span>
+        <span class="tag">Fact Table</span>
+        <span class="tag">Dimension Tables</span>
+        <span class="tag">SQL</span>
+      </div>
+
+      <div class="project-card">
+        <div class="mockup">Real-Time Weather Data Pipeline</div>
+
+        <h3>Real-Time Weather Data Pipeline and Analytics Dashboard</h3>
+
+        <p>
+          Created an API-based weather data pipeline that extracts live weather data
+          from a public REST API, processes JSON responses, cleans and stores the data
+          in SQLite, performs SQL-based analysis, and creates dashboard-ready weather
+          reports for multiple cities.
+        </p>
+
+        <p><strong>Key Features:</strong> API integration, JSON processing, hourly weather records, city comparison, SQL summaries, Excel dashboard.</p>
+        <p><strong>Tools:</strong> Python, Requests, Pandas, REST API, JSON, SQLite, SQL, OpenPyXL, Matplotlib</p>
+
+        <div class="project-links">
+          <a href="https://github.com/miznamuzammil12-source/weather-data-pipeline-dashboard" target="_blank">GitHub Repository</a>
+        </div>
+
+        <span class="tag">REST API</span>
+        <span class="tag">JSON</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Data Pipeline</span>
+      </div>
+
+      <div class="project-card">
+        <div class="mockup">Financial Fraud Detection Pipeline</div>
+
+        <h3>Financial Transaction Fraud Detection Pipeline and Analytics Dashboard</h3>
+
+        <p>
+          Developed a fraud detection pipeline that processes financial transaction
+          records, creates fraud-risk features, stores clean data in SQLite, runs SQL
+          fraud analysis, trains a Random Forest model, and generates a fraud monitoring
+          dashboard for transaction risk insights.
+        </p>
+
+        <p><strong>Key Features:</strong> Fraud-risk features, SQL fraud analytics, risk levels, monthly fraud trend, Random Forest classification.</p>
+        <p><strong>Tools:</strong> Python, Pandas, NumPy, SQLite, SQL, Scikit-learn, Random Forest, OpenPyXL, Excel</p>
+
+        <div class="project-links">
+          <a href="https://github.com/miznamuzammil12-source/financial-fraud-detection-pipeline" target="_blank">GitHub Repository</a>
+        </div>
+
+        <span class="tag">Fraud Detection</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Random Forest</span>
+        <span class="tag">Analytics</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Education</h2>
+
+    <div class="education">
+      <p><strong>Degree:</strong> Bachelor’s in Artificial Intelligence</p>
+      <p><strong>Institute:</strong> Pak-Austria Fachhochschule Institute of Applied Sciences and Technology</p>
+      <p><strong>Advanced Level:</strong> Bio Systems Technology Stream</p>
+      <p><strong>Nationality:</strong> Sri Lankan</p>
+      <p><strong>Languages:</strong> English, Sinhala, Tamil</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact">
+      <p><strong>Name:</strong> Mizna Muzammil</p>
+      <p><strong>Email:</strong> <a href="mailto:misnamusambeer@gmail.com">misnamusambeer@gmail.com</a></p>
+      <p><strong>Phone:</strong> +94 716 923 298</p>
+      <p><strong>Location:</strong> Sri Lanka / Remote</p>
+
+      <p>
+        <strong>LinkedIn:</strong>
+        <a href="https://www.linkedin.com/in/mizna-muzammil-97a74926a" target="_blank">
+          linkedin.com/in/mizna-muzammil-97a74926a
+        </a>
+      </p>
+
+      <p>
+        <strong>GitHub:</strong>
+        <a href="https://github.com/miznamuzammil12-source" target="_blank">
+          github.com/miznamuzammil12-source
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Mizna Muzammil | Data Engineer Portfolio</p>
+  </footer>
+
+</body>
+</html>
